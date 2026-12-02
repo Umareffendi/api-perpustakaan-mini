@@ -1,0 +1,111 @@
+# File uji API. Cara pakai:
+# 1. Install extension "REST Client" (Huachao Mao) di VS Code
+# 2. Jalankan server dulu: npm start (atau docker run)
+# 3. Klik tulisan "Send Request" di atas tiap request, hasilnya muncul di panel kanan
+# Catatan: jalankan skenario normal dari atas ke bawah, karena ada yang saling bergantung.
+
+@base = http://localhost:3000
+
+########## SKENARIO NORMAL ##########
+
+### 1. Lihat semua koleksi
+GET {{base}}/api/items
+
+### 2. Filter hanya buku
+GET {{base}}/api/items?type=buku
+
+### 3. Detail koleksi ID 1
+GET {{base}}/api/items/1
+
+### 4. Tambah buku baru (akan dapat ID 6)
+POST {{base}}/api/items
+Content-Type: application/json
+
+{
+  "type": "buku",
+  "title": "Negeri 5 Menara",
+  "author": "Ahmad Fuadi",
+  "year": 2009,
+  "stock": 2
+}
+
+### 5. Ubah stok koleksi ID 1
+PUT {{base}}/api/items/1
+Content-Type: application/json
+
+{
+  "stock": 5
+}
+
+### 6. Pinjam koleksi ID 1
+POST {{base}}/api/items/1/borrow
+Content-Type: application/json
+
+{
+  "borrower": "Andi"
+}
+
+### 7. Kembalikan koleksi ID 1, telat 3 hari (kena denda)
+POST {{base}}/api/items/1/return
+Content-Type: application/json
+
+{
+  "lateDays": 3
+}
+
+### 8. Statistik koleksi & denda
+GET {{base}}/api/stats
+
+### 9. Riwayat peminjaman
+GET {{base}}/api/loans
+
+### 10. Hapus koleksi ID 6 (yang ditambah di nomor 4)
+DELETE {{base}}/api/items/6
+
+########## SKENARIO ERROR ##########
+
+### E1. 400 - Input kosong (judul, penulis, stok tidak diisi)
+POST {{base}}/api/items
+Content-Type: application/json
+
+{
+  "type": "buku"
+}
+
+### E2. 400 - Tipe data salah (stok berupa teks)
+POST {{base}}/api/items
+Content-Type: application/json
+
+{
+  "type": "buku",
+  "title": "Buku Uji",
+  "author": "Penulis Uji",
+  "stock": "lima"
+}
+
+### E3. 400 - ID bukan angka
+GET {{base}}/api/items/abc
+
+### E4. 400 - Format JSON rusak (kurang kurung tutup)
+POST {{base}}/api/items
+Content-Type: application/json
+
+{
+  "type": "buku",
+
+### E5. 404 - ID tidak ditemukan
+GET {{base}}/api/items/99
+
+### E6. 404 - Endpoint salah
+GET {{base}}/api/buku
+
+### E7. 409 - Stok habis (koleksi ID 5 stoknya 0)
+POST {{base}}/api/items/5/borrow
+Content-Type: application/json
+
+{
+  "borrower": "Andi"
+}
+
+### E8. 500 - Simulasi error di server (koneksi gagal)
+GET {{base}}/api/simulate-error
