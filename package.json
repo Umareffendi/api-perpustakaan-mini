@@ -1,0 +1,23 @@
+{
+  "name": "api-perpustakaan-mini",
+  "version": "1.0.0",
+  "description": "REST API sederhana perpustakaan mini dengan Node.js, Express, OOP, dan Docker",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "keywords": [
+    "rest-api",
+    "express",
+    "docker",
+    "oop"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
