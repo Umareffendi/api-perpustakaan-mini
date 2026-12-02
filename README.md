@@ -8,8 +8,8 @@ REST API sederhana untuk mengelola koleksi perpustakaan (buku & majalah) beserta
 |---|---|
 | Nama | _Ahmad Umar Effendi_ |
 | NIM | _2371020049_ |
-| Repositori GitHub | _isi link repo_ |
-| Video Tutorial | _isi link Google Drive_ |
+| Repositori GitHub | https://github.com/Umareffendi/api-perpustakaan-mini |
+| Video Tutorial | _ |
 
 ## Arsitektur
 
