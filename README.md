@@ -9,7 +9,7 @@ REST API sederhana untuk mengelola koleksi perpustakaan (buku & majalah) beserta
 | Nama | _Ahmad Umar Effendi_ |
 | NPM | _2371020049_ |
 | Repositori GitHub | https://github.com/Umareffendi/api-perpustakaan-mini |
-| Video Tutorial | _ |
+| Video Tutorial | https://drive.google.com/file/d/1yiy3WxC7oRx4dwaKbNHpgk6NiKvn3fUr/view?usp=sharing |
 
 ## Arsitektur
 
